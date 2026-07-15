@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أحبك دنو</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Segoe UI,Tahoma,sans-serif;
+background:#ffeef0;
+overflow-x:hidden;
+min-height:100vh;
+display:flex;justify-content:center;align-items:center;padding:30px}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:24px;
+animation:float linear infinite;
+opacity:.8}
+@keyframes float{
+0%{transform:translateY(0) scale(.8);opacity:0}
+10%{opacity:1}
+100%{transform:translateY(-120vh) scale(1.4);opacity:0}
+}
+.container{
+position:relative;
+max-width:900px;width:100%;
+background:rgba(255,255,255,.9);
+border-radius:24px;
+padding:30px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:25px}
+.card{background:#fff;padding:18px;border-radius:14px;border-bottom:4px solid #ff4b6e}
+.lang{color:#ff4b6e;font-weight:bold}
+.phrase{margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+<h1>🍓 أحبك دنو ❤️</h1>
+<p>بـ 35 لغة حول العالم</p>
+<div class="grid">
+<div class="card"><div class="lang">العربية</div><div class="phrase">أحبك دنو</div></div>
+<div class="card"><div class="lang">English</div><div class="phrase">I love you, Dno</div></div>
+<div class="card"><div class="lang">Français</div><div class="phrase">Je t'aime, Dno</div></div>
+<div class="card"><div class="lang">Español</div><div class="phrase">Te amo, Dno</div></div>
+<div class="card"><div class="lang">Italiano</div><div class="phrase">Ti amo, Dno</div></div>
+<div class="card"><div class="lang">Deutsch</div><div class="phrase">Ich liebe dich, Dno</div></div>
+</div>
+</div>
+
+<script>
+const c=document.getElementById("hearts");
+function makeHeart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent=Math.random()>0.5?"❤️":"💖";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(18+Math.random()*26)+"px";
+ h.style.animationDuration=(5+Math.random()*6)+"s";
+ c.appendChild(h);
+ setTimeout(()=>h.remove(),11000);
+}
+setInterval(makeHeart,300);
+</script>
+
+</body>
+</html>
